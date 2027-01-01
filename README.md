@@ -22,7 +22,7 @@ Sanity Studio for content management. Used to create and edit properties, images
 
 ## Requirements
 
-- Node.js >= 20.0.0
+- Node.js 22.22.2+, 24.15+ or 26+
 - [pnpm](https://pnpm.io/) >= 10.0.0
 
 ## Getting Started
