@@ -20,7 +20,7 @@ The pipelines, release process, and their gotchas for this pnpm-workspace monore
 
 ```text
 apps/frontend/   # Next.js 16, static export (output: "export") → out/ uploaded via FTP
-apps/studio/     # Sanity Studio v5 → deployed to *.sanity.studio
+apps/studio/     # Sanity Studio v7 → deployed to *.sanity.studio
 .github/workflows/ci.yml            # lint + unit test + typecheck frontend; build studio
 .github/workflows/e2e.yml           # Playwright e2e against a real production build
 .github/workflows/deploy.yml        # frontend build + FTP upload

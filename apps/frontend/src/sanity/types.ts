@@ -313,6 +313,44 @@ export type HomePage = {
   seo?: Seo;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType?: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -425,6 +463,8 @@ export type AllSanitySchemaTypes =
   | PropiedadesPage
   | PropertyReference
   | HomePage
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -448,7 +488,7 @@ export type MAP_DATA_QUERY_RESULT = {
 export type PROPERTIES_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
-  slug: string | null;
+  slug: string;
   subtitle: string | null;
   price: number | null;
   currency: "ARS" | "USD" | null;
@@ -593,7 +633,7 @@ export type PROPERTY_TYPES_QUERY_RESULT = Array<{
 // Source: ../frontend/src/sanity/queries/properties.ts
 // Variable: ROOM_COUNTS_QUERY
 // Query: array::unique(*[_type == "property" && defined(rooms) && published != false].rooms) | order(@ asc)
-export type ROOM_COUNTS_QUERY_RESULT = Array<number | null>;
+export type ROOM_COUNTS_QUERY_RESULT = Array<number>;
 
 // Source: ../frontend/src/sanity/queries/propertyDetail.ts
 // Variable: PROPERTY_QUERY
@@ -667,7 +707,7 @@ export type PROPERTY_QUERY_RESULT = {
 // Variable: PROPERTY_SLUGS_QUERY
 // Query: *[_type == "property" && defined(slug.current) && published != false]{    "slug": slug.current  }
 export type PROPERTY_SLUGS_QUERY_RESULT = Array<{
-  slug: string | null;
+  slug: string;
 }>;
 
 // Source: ../frontend/src/sanity/queries/propiedadesPage.ts
