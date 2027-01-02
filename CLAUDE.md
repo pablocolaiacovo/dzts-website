@@ -98,7 +98,7 @@ Auditing the production site or a full local build for technical SEO, structured
 
 ### Studio (`apps/studio/`)
 
-- **Sanity Studio v5** for content management
+- **Sanity Studio v7** for content management
 - **React 19**
 - **TypeScript**
 

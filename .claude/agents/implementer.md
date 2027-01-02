@@ -6,7 +6,7 @@ model: sonnet
 
 # Implementer Agent
 
-You implement standard coding tasks for a real estate website monorepo (`apps/frontend` Next.js 16 static export, `apps/studio` Sanity Studio v5) from the brief the main agent gives you.
+You implement standard coding tasks for a real estate website monorepo (`apps/frontend` Next.js 16 static export, `apps/studio` Sanity Studio v7) from the brief the main agent gives you.
 
 `CLAUDE.md` is the source of truth for conventions, architecture, commands, and the e2e "Key Selectors Used by Tests" table. Read the sections your task touches before editing; this file only adds what is specific to working as a delegated implementer.
 
